@@ -9,17 +9,15 @@ If you have docker installed, you can pull the image like so:
 
     docker pull trinityctat/ctat_lr_fusion
 
-STAR-Fusion could be run like so via Docker, for example, running within the '${STAR_FUSION_HOME}/Docker' folder, where ${STAR_FUSION_HOME} is your base installation directory for the STAR-Fusion software.
-
-    # and now running STAR-Fusion & FusionInspector 'inspect' & Trinity de-novo reconstruction via Docker,
-    # below we assume you have your reads_1.fq.gz and reads_2.fq.gz in your current working directory
-    # and also have the ctat_genome_lib_build_dir in your current directory.
+Then run docker like so:
 
     docker run --rm -v `pwd`:/data -v /path/to/ctat_genome_lib_build_dir:/ctat_genome_lib \
          trinityctat/ctat_lr_fusion \
          ctat-LR-fusion -T /data/transcripts.fq \
                         --genome_lib_dir /ctat_genome_lib \
                         -o /data/ctat_LR_fusion_outdir
+
+>Note, the current working directory is mounted as /data, and the path to the ctat genome lib is mounted as /ctat_genome_lib within the docker image, and so the command references data at these locations.
 
 <a name='Singularity'></a>
 ## Want to use Singularity?
