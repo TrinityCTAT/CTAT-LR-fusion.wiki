@@ -20,6 +20,13 @@ The CTAT genome lib is the same used for other CTAT tools and can be downloaded 
 
 The ctat-LR-fusion software comes with a customized version of minimap2 named ctat-minimap2, and CTAT-LR-Fusion requires a minimap2 index of the reference genome. To build this, initially run ctat-LR-fusion like so:
 
-    ctat-LR-fusion -T long_reads.fq --genome_lib 
+    ctat-LR-fusion -T long_reads.fq \
+                   --genome_lib_dir  /path/to/ctat_genome_lib_build_dir \
+                   --prep_reference
+
+and it will first build the minimap2 genome index before running ctat-LR-fusion to find fusion transcripts.
+
+>If you run with --prep_reference_only, it will stop after building the index.
+
 
 
