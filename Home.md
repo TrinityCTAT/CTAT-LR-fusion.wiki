@@ -10,7 +10,7 @@ CTAT-LR-Fusion is a component of the [Trinity Cancer Transcriptome Analysis Tool
 
 [Docker and Singularity](ctat_lr_fusion_docker_and_singularity) images are available and recommended.
 
-If you would prefer to install from source code, download the latest 'FULL' release tarball from the CTAT-LR-Fusion release site. Unpack it, and run 'make' in the base installation directory.
+If you would prefer to install from source code, download the latest 'FULL' release tarball from the CTAT-LR-Fusion [release site](https://github.com/TrinityCTAT/CTAT-LR-fusion/releases). Unpack it, and run 'make' in the base installation directory.
 
 ## Obtaining and configuring the CTAT Genome Lib
 
