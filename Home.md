@@ -42,6 +42,8 @@ For long reads, you need either a FASTA or FASTQ formatted file.  Then, run ctat
 
 >If you have the ctat genome lib dir set up as an environmental variable CTAT_GENOME_LIB, then you don't need to specify --genome_lib_dir, and only need to specify -T for the long reads.  
 
+>If you have reads that align to the reference genome with <90% sequence identity, adjust the --min_per_id parameter (default: 90) accordingly.
+
 
 ## Includuing Illumina RNA-seq
 
