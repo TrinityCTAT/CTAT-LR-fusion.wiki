@@ -28,5 +28,14 @@ and it will first build the minimap2 genome index before running ctat-LR-fusion 
 
 >If you run with --prep_reference_only, it will stop after building the index.
 
+>For future runs, drop the --prep_reference argument, as the index only needs to be built once.  If you forget, no worries. It'll only build it once anyway.
+
+
+# Running CTAT-LR-Fusion
+
+Once you have the ctat genome lib installed and configured as above.
+
+
+
 
 
