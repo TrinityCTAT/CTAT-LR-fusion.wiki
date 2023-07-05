@@ -69,7 +69,9 @@ The output files consist of the following:
 
 >A preliminary list of fusions before any filtering is performed to generate the final list is provided as file 'ctat-LR-fusion.fusion_predictions.preliminary.tsv'.   This is useful for additional exploration and for troubleshooting purposes.
 
+A screenshot of the interactive fusion html view is shown below:
 
+<img src="images/LR_FI_example.png" />
 
 
 
