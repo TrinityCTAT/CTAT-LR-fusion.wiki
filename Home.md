@@ -75,5 +75,7 @@ A screenshot of the interactive fusion html view is shown below:
 
 In the image above, we have PacBio Iso-seq reads supporting the fusion, and below Illumina junction reads and spanning fragments that also support this fusion.  If you only have long reads, the Illumina tiers will simply be empty.
 
+# Questions, comments, etc?
 
+Contact us via our google group: https://groups.google.com/forum/#!forum/trinity_ctat_users
 
