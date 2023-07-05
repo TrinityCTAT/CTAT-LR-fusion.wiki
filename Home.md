@@ -57,7 +57,17 @@ If you additionally have Illumina RNA-seq for the sample, you can include that a
 >ctat-LR-fusion does not find additional fusions based on short reads...  it will only additionally examine short read support for those fusion gene pairs initially detected via long read sequences. However, it will identify fusion splicing isoforms that are uniquely supported by Illumina short read data.
 
 
+>See the full usage info (via --help or no parameters) for additional options and configurations.
 
+# Fusion Outputs
+
+The output files consist of the following:
+
+- ctat-LR-fusion.fusion_predictions.tsv : the final fusion predictions including names for the evidence reads. See the .abridged version for simpler output lacking the read names.
+
+- ctat-LR-fusion.fusion_inspector_web.html : the results in an interactive igv-reports for exploring the evidence supporting each fusion.
+
+>A preliminary list of fusions before any filtering is performed to generate the final list is provided as file 'ctat-LR-fusion.fusion_predictions.preliminary.tsv'.   This is useful for additional exploration and for troubleshooting purposes.
 
 
 
