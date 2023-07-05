@@ -12,7 +12,7 @@ CTAT-LR-Fusion is a component of the [Trinity Cancer Transcriptome Analysis Tool
 
 If you would prefer to install from source code, download the latest 'FULL' release tarball from the CTAT-LR-Fusion [release site](https://github.com/TrinityCTAT/CTAT-LR-fusion/releases). Unpack it, and run 'make' in the base installation directory.
 
-There are likely other dependencies that you may require. The full installation for the Docker is shown in [this Dockerfile](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/main/Docker/Dockerfile).  You can probably just get away with the following if you're only running long reads through:
+There are likely other dependencies that you may require. The full installation for a full stack of dependencies is shown in [this Dockerfile](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/main/Docker/Dockerfile).  You can probably just get away with the following if you're only running long reads through:
 
     pip install pandas igv-reports pysam
 
