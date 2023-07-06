@@ -26,7 +26,7 @@ The CTAT genome lib is the same used for other CTAT tools and can be downloaded 
 
 The ctat-LR-fusion software comes with a customized version of minimap2 named ctat-minimap2, and CTAT-LR-Fusion requires a minimap2 index of the reference genome. To build this, initially run ctat-LR-fusion like so:
 
-    ctat-LR-fusion -T long_reads.fq \
+    ctat-LR-fusion -T long_reads.fastq.gz \
                    --genome_lib_dir  /path/to/ctat_genome_lib_build_dir \
                    --prep_reference
 
@@ -43,7 +43,7 @@ Once you have the ctat genome lib installed and configured as above.
 
 For long reads, you need either a FASTA or FASTQ formatted file.  Then, run ctat-LR-fusion like so:
 
-    ctat-LR-fusion -T long_reads.fq \
+    ctat-LR-fusion -T long_reads.fastq.gz \
                    --genome_lib_dir  /path/to/ctat_genome_lib_build_dir 
 
 >If you have the ctat genome lib dir set up as an environmental variable CTAT_GENOME_LIB, then you don't need to specify --genome_lib_dir, and only need to specify -T for the long reads.  
@@ -55,7 +55,7 @@ For long reads, you need either a FASTA or FASTQ formatted file.  Then, run ctat
 
 If you additionally have Illumina RNA-seq for the sample, you can include that as well like so:
 
-    ctat-LR-fusion -T long_reads.fq \
+    ctat-LR-fusion -T long_reads.fastq.gz \
                    --genome_lib_dir  /path/to/ctat_genome_lib_build_dir  \
                    --left_fq illumina_reads_1.fq \
                    --right_fq illumina_reads_2.fq
