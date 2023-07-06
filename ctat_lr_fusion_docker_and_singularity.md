@@ -13,7 +13,7 @@ Then run docker like so:
 
     docker run --rm -v `pwd`:/data -v /path/to/ctat_genome_lib_build_dir:/ctat_genome_lib \
          trinityctat/ctat_lr_fusion \
-         ctat-LR-fusion -T /data/transcripts.fq \
+         ctat-LR-fusion -T /data/transcripts.fastq.gz \
                         --genome_lib_dir /ctat_genome_lib \
                         -o /data/ctat_LR_fusion_outdir
 
@@ -30,7 +30,7 @@ Singularity is easier and safer to use than Docker, and is our preferred method 
 singularity exec -e -B `pwd` -B /path/to/ctat_genome_lib_build_dir \
         ctat-LR-fusion-v$version.simg \
         ctat-LR-fusion \
-        -T transcripts.fq \
+        -T transcripts.fastq.gz \
         --genome_lib_dir /path/to/ctat_genome_lib_build_dir
         
 ```
