@@ -79,7 +79,7 @@ A screenshot of the interactive fusion html view is shown below:
 
 <img src="images/LR_FI_example.png" />
 
-In the image above, we have PacBio Iso-seq reads supporting the fusion, and below Illumina junction reads and spanning fragments that also support this fusion.  If you only have long reads, the Illumina tiers will simply be empty.
+In the image above, we have PacBio Iso-seq reads supporting the fusion, and below Illumina junction reads and spanning fragments that also support this fusion.  If you only have long reads, the Illumina tiers will simply be empty.  The different fusion breakpoints are evidence of alternatively spliced fusion transcripts from within the single sample.
 
 # Questions, comments, etc?
 
