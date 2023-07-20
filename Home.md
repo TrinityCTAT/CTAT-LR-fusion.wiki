@@ -6,7 +6,7 @@ CTAT-LR-Fusion is a component of the [Trinity Cancer Transcriptome Analysis Tool
 
 # CTAT-LR-Fusion: How it works
 
-<img src="images/CTAT-LR-Fusion_HowItWorks.png" width=500 />
+<img src="images/CTAT-LR-Fusion_HowItWorks.png" width=700 />
 
 
 # Installing CTAT-LR-Fusion
