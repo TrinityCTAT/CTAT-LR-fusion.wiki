@@ -4,6 +4,11 @@ CTAT-LR-Fusion is a component of the [Trinity Cancer Transcriptome Analysis Tool
 
 >CTAT-LR-Fusion was developed in the Broad Institute's [Methods Development Laboratory (MDL)](https://methodsdevlab.org/) for characterizing long read transcriptome sequences such as derived from [MAS-seq](https://www.pacb.com/products-and-services/applications/rna-sequencing/single-cell-rna-sequencing/).
 
+# CTAT-LR-Fusion: How it works
+
+<img src="images/CTAT-LR-Fusion_HowItWorks.png" />
+
+
 # Installing CTAT-LR-Fusion
 
 ## Obtaining CTAT-LR-Fusion software
