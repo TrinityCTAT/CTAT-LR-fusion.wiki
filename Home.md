@@ -8,6 +8,15 @@ CTAT-LR-Fusion is a component of the [Trinity Cancer Transcriptome Analysis Tool
 
 <img src="images/CTAT-LR-Fusion_HowItWorks.png" width=700 />
 
+CTAT-LR-fusion operates in three main steps:
+
+1. Fusion candidates are initially identified based on long read alignments using ctat-minimap2, a modified version of minimap2 that focuses on identifying likely chimeric long reads rather than providing high quality alignments for all input reads. The chimeric-read-only search speeds up the initial minimap2 search phase.
+
+2. The chimeric read alignments are screened based on read and genome alignment positions to define a list of fusion candidates.  For each fusion candidate, a model of the ordered and oriented fusion pair is constructed - borrowing the approach from our [FusionInspector](https://github.com/FusionInspector/FusionInspector/wiki) software.
+
+3. The candidate chimeric reads are realigned to a database of these fusion contigs and each fusion pair is scored for read support according to read alignment breakpoints (aka. fusion transcript breakpoints).   If matched Illumina short reads are available, these are separately aligned to these fusion contigs using FusionInpsector and the results are integrated into the final ctat-LR-fusion report with fusion variant expression estimates from both short and long reads, respectively.
+
+>Sometimes the short reads provide evidence for alternatively spliced fusion isoforms for which long reads weren't captured, or vice-versa. These cases can be easily identified in the ctat-LR-fusion report.
 
 # Installing CTAT-LR-Fusion
 
