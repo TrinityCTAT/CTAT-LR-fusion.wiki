@@ -42,7 +42,7 @@ The ctat-LR-fusion software comes with a customized version of minimap2 named ct
 
     ctat-LR-fusion -T long_reads.fastq.gz \
                    --genome_lib_dir  /path/to/ctat_genome_lib_build_dir \
-                   --prep_reference
+                   --prep_reference --CPU 4
 
 and it will first build the minimap2 genome index before running ctat-LR-fusion to find fusion transcripts.
 
@@ -58,7 +58,9 @@ Once you have the ctat genome lib installed and configured as above.
 For long reads, you need either a FASTA or FASTQ formatted file.  Then, run ctat-LR-fusion like so:
 
     ctat-LR-fusion -T long_reads.fastq.gz \
-                   --genome_lib_dir  /path/to/ctat_genome_lib_build_dir 
+                   --genome_lib_dir  /path/to/ctat_genome_lib_build_dir \
+                   --CPU 4 \
+                   --vis
 
 >If you have the ctat genome lib dir set up as an environmental variable CTAT_GENOME_LIB, then you don't need to specify --genome_lib_dir, and only need to specify -T for the long reads.  
 
@@ -72,7 +74,9 @@ If you additionally have Illumina RNA-seq for the sample, you can include that a
     ctat-LR-fusion -T long_reads.fastq.gz \
                    --genome_lib_dir  /path/to/ctat_genome_lib_build_dir  \
                    --left_fq illumina_reads_1.fq \
-                   --right_fq illumina_reads_2.fq
+                   --right_fq illumina_reads_2.fq \
+                   --CPU 4 \
+                   --vis
 
 >ctat-LR-fusion does not find additional fusions based on short reads...  it will only additionally examine short read support for those fusion gene pairs initially detected via long read sequences. However, it will identify fusion splicing isoforms that are uniquely supported by Illumina short read data.
 
