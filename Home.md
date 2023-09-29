@@ -67,7 +67,7 @@ For long reads, you need either a FASTA or FASTQ formatted file.  Then, run ctat
 >If you have reads that align to the reference genome with <90% sequence identity, adjust the --min_per_id parameter (default: 90) accordingly.
 
 
-## Includuing Illumina RNA-seq
+## Including Illumina RNA-seq
 
 If you additionally have Illumina RNA-seq for the sample, you can include that as well like so:
 
