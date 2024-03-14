@@ -107,7 +107,23 @@ Before running single cell RNA-seq through CTAT-Mutations, the names of the read
 
 If you have 10xGenomics reads in a ubam format, you can convert to fastq format with the above read name encoding using this script: [10x_ubam_to_fastq.py](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/main/util/sc/10x_ubam_to_fastq.py)
 
-The reads 
+The fusion-to-cell mapping information can be derived from the ctat-LR-fusion output file 'ctat-LR-fusion.fusion_predictions.tsv' using this script: [cell_to_fusion_mappings.Rscript](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/devel/util/sc/cell_to_fusion_mappings.Rscript), generating a report like so:
+
+```
+FusionName                LeftGene    LeftBreakpoint    RightGene     RightBreakpoint  SpliceType       cb                umi         readname
+NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822648:-  ONLY_REF_SPLICE  CGAGCCATCTACTATC  CTACGGCGGC  m64020e_210506_132139/1068814535003/ccs
+NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822648:-  ONLY_REF_SPLICE  CAGCCGACAGGACCCT  GATTGGTCAA  m64020e_210506_132139/1162007282005/ccs
+NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822648:-  ONLY_REF_SPLICE  CTACCCATCCAAATGC  TCTACGGCGG  m64020e_210506_132139/1130810518002/ccs
+NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822648:-  ONLY_REF_SPLICE  CGACTTCTCCAAGCCG  TGTTGTCTAC  m64020e_210506_132139/1109709689001/ccs
+NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822648:-  ONLY_REF_SPLICE  CTCTAATTCTCGTATT  TTGTTTCGTT  m64020e_210506_132139/1016517571004/ccs
+NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822648:-  ONLY_REF_SPLICE  CCCTCCTCAGCTTCGG  TACGACCGCA  m64020e_210506_132139/1116984222006/ccs
+NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822648:-  ONLY_REF_SPLICE  TTGACTTAGGGTATCG  GGTCGGGAGT  m64020e_210506_132139/1114230755010/ccs
+NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822648:-  ONLY_REF_SPLICE  TGGTTAGAGACCCACC  TTTCCTCCGA  m64020e_210506_132139/1009833045005/ccs
+NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822648:-  ONLY_REF_SPLICE  TGGGCGTTCACTGGGC  ACATGTATAC  m64020e_210506_132139/1164366124008/ccs
+...
+```
+
+
 
 # Questions, comments, etc?
 
