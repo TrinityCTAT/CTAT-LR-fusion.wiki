@@ -99,6 +99,16 @@ A screenshot of the interactive fusion html view is shown below:
 
 In the image above, we have PacBio Iso-seq reads supporting the fusion, and below Illumina junction reads and spanning fragments that also support this fusion.  If you only have long reads, the Illumina tiers will simply be empty.  The different fusion breakpoints are evidence of alternatively spliced fusion transcripts from within the single sample.
 
+# Application to single cell transcriptomics
+
+Before running single cell RNA-seq through CTAT-Mutations, the names of the reads should be encoded with cell barcode and UMI information in the following format:
+
+    cellbarcode^UMI^read_name
+
+If you have 10xGenomics reads in a ubam format, you can convert to fastq format with the above read name encoding using this script: [10x_ubam_to_fastq.py](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/main/util/sc/10x_ubam_to_fastq.py)
+
+The reads 
+
 # Questions, comments, etc?
 
 Contact us via our google group: https://groups.google.com/forum/#!forum/trinity_ctat_users
