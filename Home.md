@@ -83,6 +83,30 @@ If you additionally have Illumina RNA-seq for the sample, you can include that a
 
 >See the full usage info (via --help or no parameters) for additional options and configurations.
 
+
+# Fusion detection using ONT direct RNA or cDNA sequences
+
+CTAT-LR-Fusion was developed primarily for highly accurate PacBio ISO-seq (or Kinnex) HiFi reads, but we have observed excellent fusion detection capabilities with ONT direct RNA or cDNA sequences.  Because the ONT sequences are often not as accurate as the PacBio ISO-seq reads and often contain artifacts that we don't currently understand very well, it can be helpful to filter CTAT-LR-Fusion results for ONT data to retain only those fusions that have breakpoints proximal (default: +/- 5 bases) from exon boundaries and likely to represent spliced fusions.  
+
+We make available a script [filter_require_fuzzy_breakpoint.py](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/devel/util/filter_require_fuzzy_breakpoint.py) for filtering fusions based on exon boundary proximity.  
+
+Usage is like so:
+
+```
+usage: filter_require_fuzzy_breakpoint.py [-h] --fusions FUSIONS [--genome_lib_dir GENOME_LIB_DIR] [--fuzzy_dist FUZZY_DIST]
+
+Filter fusions for those having breakpoints within +/- distance from refernece annotations
+
+options:
+  -h, --help            show this help message and exit
+  --fusions FUSIONS     fusion predictions tsv file (default: None)
+  --genome_lib_dir GENOME_LIB_DIR
+                        path to CTAT genome lib dir (default: /path/to/ctat_genome_lib_build_dir if set as env var CTAT_GENOME_LIB)
+  --fuzzy_dist FUZZY_DIST
+                        distance allowed +/- reference exon boundaries (default: 5)
+```
+
+
 # Fusion Outputs
 
 The output files consist of the following:
