@@ -147,10 +147,11 @@ NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822
 ...
 ```
 
+# PacBio Webinar for CTAT-LR-Fusion
 
 <a href="https://www.youtube.com/embed/wp4jReJOmeo?si=HcpUNvxfTyO6YUU_" target="_blank">
 <img src="https://i.ytimg.com/vi/wp4jReJOmeo/hqdefault.jpg" 
-alt="Trinity CTAT on Youtube" width="240" height="180" border="10" /></a>
+alt="Trinity CTAT on Youtube" width="540"  border="10" /></a>
 
 
 # Questions, comments, etc?
