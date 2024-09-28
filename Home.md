@@ -148,7 +148,9 @@ NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822
 ```
 
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/wp4jReJOmeo?si=HcpUNvxfTyO6YUU_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<a href="https://www.youtube.com/embed/wp4jReJOmeo?si=HcpUNvxfTyO6YUU_" target="_blank">
+<img src="https://i.ytimg.com/vi/wp4jReJOmeo/hqdefault.jpg" 
+alt="Trinity CTAT on Youtube" width="240" height="180" border="10" /></a>
 
 
 # Questions, comments, etc?
