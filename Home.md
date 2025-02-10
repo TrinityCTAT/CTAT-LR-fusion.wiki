@@ -66,6 +66,12 @@ For long reads, you need either a FASTA or FASTQ formatted file.  Then, run ctat
 
 >If you have reads that align to the reference genome with <90% sequence identity, adjust the --min_per_id parameter (default: 90) accordingly.
 
+### Already have a minimap2-aligned bam?  Run in 'kickstart' mode using the bam file.
+
+If you already have a minimap2-aligned bam, instead of using the '-T transcripts.fa' option, you can use the '--LR_bam alignments.bam' file.  This does require that you're aligning to the same genome that's being leveraged in your companion CTAT genome library, so the chromosome sequences will have the same labels and lengths.
+
+>Note, running with --LR_bam vs. -T can provide slightly different outputs, but they're nearly identical in most cases we've examined. The -T method is the standard one, and the --LR_bam is the 'kickstart' one for convenience and saving some runtime and compute for phase-1 of ctat-LR-fusion.
+
 
 ## Including Illumina RNA-seq
 
