@@ -136,6 +136,9 @@ NUTM2A-AS1--RP11-203L2.4  NUTM2A-AS1  chr10:87326630:-  RP11-203L2.4  chr9:68822
 <img src="https://i.ytimg.com/vi/wp4jReJOmeo/hqdefault.jpg" 
 alt="Trinity CTAT on Youtube" width="540"  border="10" /></a>
 
+# Reference
+
+Accurate fusion transcript identification from long- and short-read isoform sequencing at bulk or single-cell resolution. Qian Qin, Victoria Popic, Kirsty Wienand, Houlin Yu, Emily White, Akanksha Khorgade, Asa Shin, Christophe Georgescu, Catarina D. Campbell, Arthur Dondi, Niko Beerenwinkel, Francisca Vazquez, Aziz M. Al'Khafaji and Brian J. Haas [GenomeResearch, 2025](https://genome.cshlp.org/content/early/2025/03/14/gr.279200.124)
 
 # Questions, comments, etc?
 
