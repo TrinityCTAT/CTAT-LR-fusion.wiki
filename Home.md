@@ -108,13 +108,64 @@ In the image above, we have PacBio Iso-seq reads supporting the fusion, and belo
 
 # Application to single cell transcriptomics
 
-Before running single cell RNA-seq through CTAT-Mutations, the names of the reads should be encoded with cell barcode and UMI information in the following format:
+For single cell RNA-seq, the cell barcode and UMI are carried along with each read by encoding them into the read name in the following format:
 
     cellbarcode^UMI^read_name
 
-If you have 10xGenomics reads in a ubam format, you can convert to fastq format with the above read name encoding using this script: [10x_ubam_to_fastq.py](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/main/util/sc/10x_ubam_to_fastq.py)
+As of v1.5.1, ctat-LR-fusion does this encoding for you, and detects single cell inputs on its own.  The first 1000 records of the input are examined: with --LR_bam, the primary alignment records are checked for CB and UB tags, and with -T/--transcripts the read headers are checked for CB:Z: and UB:Z: in the header comment (as written by 'samtools fastq -T CB,UB').  If at least 90% of those records carry both tags, the reads are renamed as cellbarcode^UMI^read_name, so that the cell barcode and UMI for each fusion-supporting read are retained in the LR_accessions column of the fusion predictions.
 
-The fusion-to-cell mapping information can be derived from the ctat-LR-fusion output file 'ctat-LR-fusion.fusion_predictions.tsv' using this script: [cell_to_fusion_mappings.Rscript](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/devel/util/sc/cell_to_fusion_mappings.Rscript), generating a report like so:
+So to go from a single cell bam carrying CB and UB tags (eg. from cellranger) to reads ready for ctat-LR-fusion:
+
+    samtools fastq -T CB,UB sc_reads.bam | gzip -c > sc_reads.fq.gz
+
+    ctat-LR-fusion -T sc_reads.fq.gz \
+                   --genome_lib_dir  /path/to/ctat_genome_lib_build_dir \
+                   --CPU 4 \
+                   --vis
+
+A --LR_bam carrying the CB and UB tags can be given directly instead, in which case the renaming happens as the reads are extracted from the bam.
+
+>Reads missing one of the tags get 'NA' in that position of the name.  A trailing '-1' is trimmed from the cell barcode, so cellranger's 'GTACAACAGGAGAGTA-1' is carried as 'GTACAACAGGAGAGTA' - keep that in mind when joining these barcodes back to your cell annotations.
+
+>If your cell barcode and UMI are held in other tags, name them with --cb_tag and --umi_tag, since only CB and UB are looked for by default.  PacBio Kinnex single cell bams, for instance, commonly hold the UMI in XM rather than UB, and would be run with 'samtools fastq -T CB,XM' and '--umi_tag XM'.
+
+>It is worth checking which tags your bam actually carries before running, eg. with 'samtools view sc_reads.bam | head -1'.  If the expected tags are missing from more than 10% of the records examined, the run simply proceeds as ordinary bulk data without any cell or UMI information.  The ctat-LR-fusion stderr log reports how many of the records examined carried both tags, so that is the place to confirm the single cell input was recognized.
+
+>Header tags are only looked for when the -T/--transcripts filename ends in .fasta, .fa, .fastq, or .fq (optionally .gz), so give the reads a standard extension or the single cell tags will go unnoticed.  Tags in a --LR_bam are found regardless of the filename.
+
+>The read renaming can be turned off with --no_sc_read_rename.  Reads already named as cellbarcode^UMI^read_name are left alone, so rerunning on previously renamed reads is safe.
+
+If you would rather encode the read names yourself, or your reads are in a ubam that you want to convert directly, these scripts write fastq with the read names already encoded: [10x_ubam_to_fastq.py](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/main/util/sc/10x_ubam_to_fastq.py) for 10x Genomics ubams (cell barcode from CB, UMI from UB), and [sc-Kinnex_ubam_to_fastq.py](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/main/util/sc/sc-Kinnex_ubam_to_fastq.py) for Kinnex ubams (cell barcode from CB, UMI from XM).
+
+## Fusion read counts are not UMI-deduplicated
+
+The cell barcode and UMI are carried along for reporting, but they do not take part in quantification or filtering.  The num_LR counts and the FFPM values are counts of reads, not of UMIs, so the PCR duplicates of a single cDNA molecule each count separately.  This applies to the evidence thresholds as well: --min_num_LR, --min_LR_novel_junction_support, and --min_FFPM are all applied to raw read counts.
+
+For UMI-deduplicated and per-cell counts, run [fusion_cell_umi_summary.py](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/main/util/sc/fusion_cell_umi_summary.py) on the finished predictions:
+
+    util/sc/fusion_cell_umi_summary.py \
+          --fusions ctat-LR-fusion.fusion_predictions.tsv \
+          --output_prefix ctat-LR-fusion.sc
+
+It writes three files:
+
+- ctat-LR-fusion.sc.fusion_summary.tsv : one row per fusion, with num_LR, num_UMIs, num_cells, and the fraction of UMIs contributed by the single best-represented cell.
+
+- ctat-LR-fusion.sc.cell_fusion_counts.tsv : one row per (fusion, cell), with the read and UMI counts for that cell.
+
+- ctat-LR-fusion.sc.read_umi_assignments.tsv : one row per supporting read, giving its cell barcode, UMI, and the UMI group it was assigned to.
+
+UMIs are deduplicated within each (fusion, cell) pair.  Long-read UMIs often disagree by substitutions and by indel-induced shifts (eg. TCAATCCAATCT vs. CAATCCAATCTT), so UMIs are grouped by Levenshtein edit distance rather than by exact match: UMIs are visited from most to least abundant, and each joins the first established group whose representative is within --max_umi_edit_dist (default 2), otherwise founding a group of its own.  This is a heuristic, so both counts are reported - num_UMIs_exact for exact-match UMIs and num_UMIs after grouping.  Use '--max_umi_edit_dist 0' for exact-match counting only.
+
+>Add --by_breakpoint to summarize per fusion breakpoint rather than per fusion gene pair.
+
+>The full predictions file is required rather than the .abridged version, since it is the LR_accessions column that holds the read names.  It must be uncompressed, so gunzip it first if you are working from the gzipped reports produced by the WDL.
+
+>A read supporting more than one breakpoint isoform of the same fusion gene pair is counted once here, so num_LR in the summary can come in below the sum of the per-breakpoint num_LR values in the predictions file.
+
+## Fusion-to-cell mappings
+
+A simpler per-read fusion-to-cell mapping can be derived from the ctat-LR-fusion output file 'ctat-LR-fusion.fusion_predictions.tsv' using this script: [cell_to_fusion_mappings.Rscript](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/devel/util/sc/cell_to_fusion_mappings.Rscript), generating a report like so:
 
 ```
 FusionName                LeftGene    LeftBreakpoint    RightGene     RightBreakpoint  SpliceType       cb                umi         readname
