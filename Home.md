@@ -165,7 +165,7 @@ UMIs are deduplicated within each (fusion, cell) pair.  Long-read UMIs often dis
 
 ## Fusion-to-cell mappings
 
-A simpler per-read fusion-to-cell mapping can be derived from the ctat-LR-fusion output file 'ctat-LR-fusion.fusion_predictions.tsv' using this script: [cell_to_fusion_mappings.Rscript](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/devel/util/sc/cell_to_fusion_mappings.Rscript), generating a report like so:
+A flat cell-and-UMI table can also be derived from the ctat-LR-fusion output file 'ctat-LR-fusion.fusion_predictions.tsv' using this script: [cell_to_fusion_mappings.Rscript](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/devel/util/sc/cell_to_fusion_mappings.Rscript).  It does exact-match UMI deduplication within each fusion breakpoint and cell, emitting one row per (fusion breakpoint, cell, UMI) with a representative read name, and generates a report like so:
 
 ```
 FusionName                LeftGene    LeftBreakpoint    RightGene     RightBreakpoint  SpliceType       cb                umi         readname
