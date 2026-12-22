@@ -161,7 +161,32 @@ UMIs are deduplicated within each (fusion, cell) pair.  Long-read UMIs often dis
 
 >The full predictions file is required rather than the .abridged version, since it is the LR_accessions column that holds the read names.  It must be uncompressed, so gunzip it first if you are working from the gzipped reports produced by the WDL.
 
+>The WDL runs this step for you when the reads carry cell barcodes and UMIs, and provides the three files (gzipped) as the outputs sc_fusion_summary, sc_cell_fusion_counts, and sc_read_umi_assignments.
+
 >A read supporting more than one breakpoint isoform of the same fusion gene pair is counted once here, so num_LR in the summary can come in below the sum of the per-breakpoint num_LR values in the predictions file.
+
+## Tumor cell-enriched fusions
+
+Fusions found mostly in the tumor cells are better somatic candidates than those spread across all cell types, which are more often artifacts or normal read-through transcripts.  Given the per-cell fusion counts from above and your own cell annotations, [fusion_cell_type_enrichment.py](https://github.com/TrinityCTAT/CTAT-LR-fusion/blob/main/util/sc/fusion_cell_type_enrichment.py) compares the tumor cells to all others:
+
+    util/sc/fusion_cell_type_enrichment.py \
+          --cell_fusion_counts ctat-LR-fusion.sc.cell_fusion_counts.tsv \
+          --cell_labels cell_types.tsv \
+          --tumor_labels HGSOC \
+          --exclude_labels uncertain \
+          --output ctat-LR-fusion.sc.tumor_enrichment.tsv
+
+The --cell_labels table is a tab- or comma-delimited file with a header, by default having the cell barcode in the first column and the label in the second (otherwise, set --barcode_col and --label_col).  Labels can be cell types or cluster ids, eg. '--tumor_labels 4 7'.  ctat-LR-fusion does not identify the tumor cells itself, so the labels must come from your own analysis (eg. marker genes or inferred copy number).
+
+>List every called cell in --cell_labels, including those without any fusion, since they form the background for the comparison.
+
+The output has one row per fusion with the number and fraction of tumor and non-tumor cells having it, the odds ratio, a one-sided Fisher's exact test p-value, the Benjamini-Hochberg FDR, and the cell counts by label.  Fusions are tested if found in at least 5 labeled cells, and are flagged as tumor_enriched if found in at least 5 tumor cells (--min_cells), at least 80% of the cells having the fusion are tumor cells (--min_frac_tumor), and FDR <= 0.05 (--max_FDR).  The first two are the criteria we used for the ovarian cancer samples in the CTAT-LR-Fusion paper.
+
+>Long read barcodes can be the reverse complement of those reported by the short read pipeline.  The script stops and tells you if that is the case, and --revcomp_barcodes resolves it.
+
+>Run each sample separately, as cell barcodes are not unique across samples.
+
+>Tumor cells often have more RNA than other cells, giving more opportunity to detect any fusion in them, and the test does not adjust for this.  Neighboring genes with tumor-specific expression can also yield tumor-enriched read-through transcripts.  Treat enrichment as a way to prioritize candidates, not as proof of a somatic event, and check against a matched normal sample where available.
 
 ## Fusion-to-cell mappings
 
